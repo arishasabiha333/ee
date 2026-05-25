@@ -298,10 +298,10 @@ def fix_stuck_packaging_orders():
 fix_stuck_packaging_orders()
 init_db()
 
-# =================  2. LOGIN GUARD (Demo Mode — License Removed) =================
+# =================  2. LOGIN GUARD (Demo Mode — Auto Login) =================
 @app.before_request
 def enforce_login():
-    """Demo mode: শুধু login check — কোনো license validation নেই।"""
+    """Demo mode: সবাই auto-login — কোনো password লাগবে না।"""
     public = ['static', 'setup', 'login', 'whatsapp_webhook', 'forgot_password', 'internal_status', 'license_setup']
     if request.endpoint in public or not request.endpoint:
         return
@@ -313,8 +313,16 @@ def enforce_login():
     if not st or st['is_setup'] == 0:
         return redirect(url_for('setup'))
 
+    # Demo mode: Auto-login — visitor আসলেই superadmin হিসেবে logged in হয়ে যাবে
     if "logged_in" not in session:
-        return redirect(url_for('login'))
+        conn = get_db()
+        admin = conn.execute("SELECT username FROM users WHERE role='superadmin' LIMIT 1").fetchone()
+        conn.close()
+        username = admin['username'] if admin else 'admin'
+        session.permanent = False
+        session['logged_in'] = True
+        session['username'] = username
+        session['role'] = 'superadmin'
 
 @app.context_processor
 def inject_globals():
