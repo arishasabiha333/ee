@@ -1,0 +1,26 @@
+# ═══════════════════════════════════════════════
+#  PaglaERP — requirements.txt (Demo / Web Deploy)
+#  Python 3.10+ recommended
+# ═══════════════════════════════════════════════
+
+# Core Web Framework
+Flask==3.0.3
+Werkzeug==3.0.3
+
+# Real-time WebSocket (Live Tracking)
+flask-socketio==5.3.6
+python-socketio==5.11.1
+python-engineio==4.9.0
+
+# HTTP Requests (API calls, cloud backup)
+requests==2.32.3
+
+# Ngrok tunnel (optional — settings panel থেকে চালু করা যায়)
+pyngrok==7.2.0
+
+# ═══════════════════════════════════════════════
+#  Standard library (আলাদা install লাগবে না):
+#  sqlite3, hashlib, secrets, uuid, socket,
+#  zipfile, tempfile, shutil, subprocess,
+#  json, logging, threading, datetime
+# ═══════════════════════════════════════════════
